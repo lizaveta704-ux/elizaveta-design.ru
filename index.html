@@ -1,0 +1,842 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Elizaveta Nikiforova — Brand Designer</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"><style>
+/* ═══════════════ RESET & VARS ═══════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{ --bg:#FAFAF8;--dark:#1A1A12;--grey:#888;--lgrey:#C8C4BC; --warm:#F0EEE8;--warm2:#E8E4DA;--border:rgba(26,26,18,.08); --dark-bg:#1A1A12;--dark-txt:#F0EEE8; --forest:#2A3320;--evnt:#1C2418;--stone:#3A3632;--cloth:#16131C;--paper:#E8E3D8; --fd:'Cormorant Garamond',serif;--fb:'Inter',sans-serif; --ease:cubic-bezier(.16,1,.3,1);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--dark);font-family:var(--fb);font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden} /* ═══════════════ PAGE SYSTEM ═══════════════ */
+.page{display:none;visibility:hidden;height:0;overflow:hidden}
+.page.active{display:block;visibility:visible;height:auto;overflow:visible;animation:pgIn .5s var(--ease) both}
+@keyframes pgIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}} /* ═══════════════ NAV ═══════════════ */
+nav{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:64px;background:rgba(250,250,248,.95);border-bottom:.5px solid var(--border);backdrop-filter:blur(16px)}
+.nav-logo{font-family:var(--fb);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--dark);cursor:pointer;text-decoration:none}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-size:12px;color:var(--grey);text-decoration:none;letter-spacing:.03em;cursor:pointer;transition:color .2s}
+.nav-links a:hover{color:var(--dark)}
+.nav-cta{font-size:11px;font-weight:500;letter-spacing:.08em;padding:9px 20px;border:1px solid var(--dark);border-radius:2px;color:var(--dark);background:none;cursor:pointer;transition:all .25s}
+.nav-cta:hover{background:var(--dark);color:var(--bg)} /* ═══════════════ HERO ═══════════════ */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding:80px 48px 72px;min-height:calc(100vh - 64px);align-items:center}
+.hero-tag{font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:24px;display:block;animation:hIn .7s var(--ease) .1s both}
+.hero-name{font-family:var(--fd);font-size:72px;font-weight:300;line-height:.95;letter-spacing:-.01em;color:var(--dark);margin-bottom:20px;animation:hIn .8s var(--ease) .2s both}
+.hero-name em{font-style:italic}
+.hero-role{font-size:11px;color:var(--grey);letter-spacing:.08em;text-transform:uppercase;margin-bottom:24px;animation:hIn .7s var(--ease) .35s both}
+.hero-desc{font-size:15px;line-height:1.7;color:#555;max-width:440px;margin-bottom:16px;animation:hIn .7s var(--ease) .45s both}
+.edu-block{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;background:var(--warm);border-radius:2px;margin-bottom:36px;max-width:440px;animation:hIn .7s var(--ease) .5s both}
+.edu-text{font-size:11px;color:#555;line-height:1.6}
+.edu-text strong{display:block;font-weight:500;color:var(--dark);margin-bottom:1px}
+.hero-actions{display:flex;gap:14px;align-items:center;margin-bottom:48px;animation:hIn .7s var(--ease) .55s both}
+.btn-p{font-size:12px;font-weight:500;letter-spacing:.06em;padding:13px 28px;background:var(--dark);color:var(--bg);border:none;border-radius:2px;cursor:pointer;transition:opacity .2s}
+.btn-p:hover{opacity:.85}
+.btn-g{font-size:12px;color:var(--grey);background:none;border:none;cursor:pointer;transition:color .2s;letter-spacing:.03em}
+.btn-g:hover{color:var(--dark)}
+.hero-stats{display:flex;gap:36px;animation:hIn .7s var(--ease) .65s both}
+.stat-num{font-family:var(--fd);font-size:36px;font-weight:300;color:var(--dark);display:block;line-height:1;margin-bottom:4px}
+.stat-lbl{font-size:10px;color:var(--grey);letter-spacing:.1em;text-transform:uppercase}
+.hero-photo{aspect-ratio:3/4;background:var(--warm2);border-radius:4px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;animation:hIn .9s var(--ease) .3s both}
+.hero-photo svg{position:absolute}
+.photo-hint{position:absolute;font-size:10px;color:var(--lgrey);letter-spacing:.12em;text-transform:uppercase}
+.photo-label{position:absolute;bottom:24px;left:24px;background:rgba(250,250,248,.92);padding:8px 14px;border-radius:2px;font-size:11px;color:#555;letter-spacing:.06em}
+@keyframes hIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}} /* ═══════════════ SECTIONS ═══════════════ */
+.section{padding:72px 48px;border-top:.5px solid var(--border)}
+.sec-hd{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:48px}
+.sec-t{font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--grey)}
+.sec-n{font-size:10px;color:var(--lgrey);letter-spacing:.06em} /* ═══════════════ SERVICES ═══════════════ */
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:.5px solid var(--border)}
+.srv-card{background:var(--bg);padding:30px 26px;transition:background .25s}
+.srv-card:hover{background:var(--warm)}
+.srv-nm{font-size:13px;font-weight:500;color:var(--dark);margin-bottom:10px}
+.srv-ds{font-size:12px;color:var(--grey);line-height:1.65} /* ═══════════════ GALLERY WITH SLIDER ═══════════════ */
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gal-card{cursor:pointer;border-radius:4px;overflow:hidden} /* Slider inside card */
+.slider-wrap{position:relative;overflow:hidden;aspect-ratio:4/3}
+.slider-track{display:flex;transition:transform .55s var(--ease);height:100%}
+.slide{flex:0 0 100%;height:100%;position:relative;overflow:hidden}
+.slide-bg img{width:100%;height:100%;display:block}.slide-bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;transition:transform .5s var(--ease)}
+.gal-card:hover .slide-bg{transform:scale(1.04)} .slide-overlay{position:absolute;inset:0;padding:20px;display:flex;align-items:flex-end;background:linear-gradient(to top,rgba(0,0,0,.6) 0%,transparent 60%);opacity:0;transition:opacity .3s}
+.gal-card:hover .slide-overlay{opacity:1}
+.slide-overlay-txt{font-size:11px;color:rgba(255,255,255,.85);letter-spacing:.06em} .gal-badge{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.1);border:.5px solid rgba(255,255,255,.2);border-radius:2px;font-size:9px;letter-spacing:.1em;color:rgba(255,255,255,.7);padding:4px 8px;text-transform:uppercase;z-index:2}
+.slide-label{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3)}
+.slide-label.dk{color:rgba(0,0,0,.22)} /* Dots */
+.slider-dots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:10}
+.dot-btn{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.35);border:none;cursor:pointer;padding:0;transition:all .25s}
+.dot-btn.active{background:rgba(255,255,255,.9);transform:scale(1.3)}
+.dot-btn.dk-dot{background:rgba(0,0,0,.25)}
+.dot-btn.dk-dot.active{background:rgba(0,0,0,.6)} /* Open btn */
+.view-case{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--dark);background:none;border:none;cursor:pointer;letter-spacing:.04em;padding:0;margin-top:10px;transition:gap .25s var(--ease),color .2s}
+.view-case:hover{gap:10px;color:#555} .gal-meta{padding:14px 0 4px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}.gal-meta .view-case{flex-basis:100%}
+.gal-title{font-size:13px;font-weight:500;color:var(--dark)}
+.gal-sub{font-size:11px;color:var(--grey);margin-top:2px}
+.gal-tag{font-size:10px;color:var(--lgrey);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;margin-left:10px;padding-top:2px} /* ═══════════════ EXPERIENCE ═══════════════ */
+.exp-layout{display:grid;grid-template-columns:180px 1fr;gap:64px}
+.exp-intro{font-size:13px;color:var(--grey);line-height:1.75;padding-top:4px}
+.exp-list{display:flex;flex-direction:column}
+.exp-item{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:22px 0;border-bottom:.5px solid var(--border)}
+.exp-item:first-child{padding-top:0}
+.exp-year{font-size:11px;color:var(--lgrey);letter-spacing:.05em;padding-top:2px}
+.exp-nm{font-size:14px;font-weight:500;color:var(--dark);margin-bottom:3px}
+.exp-role{font-size:12px;color:var(--grey);margin-bottom:7px}
+.exp-desc{font-size:12px;color:#555;line-height:1.65;margin-bottom:10px}
+.exp-tags{display:flex;flex-wrap:wrap;gap:5px}
+.etag{font-size:10px;color:#555;background:var(--warm);padding:3px 9px;border-radius:2px;letter-spacing:.03em} /* ═══════════════ SKILLS ═══════════════ */
+.skl-layout{display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start}
+.skl-intro{font-family:var(--fd);font-size:32px;font-weight:300;line-height:1.25;color:var(--dark);letter-spacing:-.01em}
+.skl-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:rgba(0,0,0,.06)}
+.ski{background:var(--bg);padding:15px 18px;display:flex;align-items:center;gap:10px}
+.skd{width:5px;height:5px;border-radius:50%;background:var(--lgrey);flex-shrink:0}
+.skn{font-size:12px;color:#444}
+.skc{font-size:10px;color:var(--lgrey);margin-left:auto;letter-spacing:.05em} /* ═══════════════ CONTACT ═══════════════ */
+.ct-sec{padding:80px 48px;background:var(--dark-bg);display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.ct-h{font-family:var(--fd);font-size:52px;font-weight:300;line-height:1.1;color:var(--dark-txt);letter-spacing:-.01em}
+.ct-sub{font-size:13px;color:rgba(240,238,232,.5);margin-top:16px;line-height:1.65}
+.ct-links{display:flex;flex-direction:column;gap:10px}
+.ct-item{display:flex;align-items:center;gap:16px;padding:18px 22px;border:.5px solid rgba(240,238,232,.12);border-radius:2px;cursor:pointer;text-decoration:none;transition:border-color .2s,background .2s}
+.ct-item:hover{border-color:rgba(240,238,232,.3);background:rgba(240,238,232,.04)}
+.ct-type{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(240,238,232,.4);width:56px;flex-shrink:0}
+.ct-val{font-size:13px;color:var(--dark-txt)}
+.ct-arr{margin-left:auto;font-size:14px;color:rgba(240,238,232,.3)}
+.ft{padding:18px 48px;background:var(--dark-bg);border-top:.5px solid rgba(240,238,232,.08);display:flex;justify-content:space-between}
+.ft-t{font-size:11px;color:rgba(240,238,232,.3);letter-spacing:.04em} /* ═══════════════ PROJECT PAGES ═══════════════ */
+.proj-hero{position:relative;min-height:85vh;display:flex;flex-direction:column;justify-content:flex-end;padding:80px 64px;overflow:hidden}
+.proj-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 8s ease}
+.proj-hero:hover .proj-hero-bg{transform:scale(1.03)}
+.proj-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,8,.85) 0%,rgba(10,10,8,.3) 50%,rgba(10,10,8,.1) 100%)}
+.proj-hero-content{position:relative;z-index:2}
+.back-btn{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:rgba(240,238,232,.6);background:none;border:none;cursor:pointer;margin-bottom:40px;letter-spacing:.04em;transition:color .2s;padding:0}
+.back-btn:hover{color:var(--dark-txt)}
+.proj-cat{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(240,238,232,.5);margin-bottom:14px}
+.proj-title{font-family:var(--fd);font-size:80px;font-weight:300;line-height:.92;letter-spacing:-.02em;color:var(--dark-txt);margin-bottom:24px}
+.proj-title em{font-style:italic}
+.proj-lead{font-size:15px;line-height:1.75;color:rgba(240,238,232,.7);max-width:600px;margin-bottom:32px}
+.proj-meta-row{display:flex;gap:40px;flex-wrap:wrap}
+.pm-lbl{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(240,238,232,.4);margin-bottom:5px}
+.pm-val{font-size:13px;font-weight:500;color:var(--dark-txt)} /* Case sections */
+.case-sec{padding:64px;border-bottom:.5px solid var(--border)}
+.case-label{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-bottom:10px}
+.case-label-num{color:var(--lgrey)}
+.case-title{font-family:var(--fd);font-size:36px;font-weight:300;color:var(--dark);margin-bottom:20px;letter-spacing:-.01em;line-height:1.1}
+.case-text{font-size:14px;line-height:1.85;color:#555;max-width:680px} /* Steps */
+.steps-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}
+.step-c{background:var(--warm);border-radius:2px;padding:22px 24px;transition:background .2s}
+.step-c:hover{background:var(--warm2)}
+.step-n{font-size:9px;color:var(--lgrey);letter-spacing:.1em;margin-bottom:8px;display:block}
+.step-t{font-size:13px;font-weight:500;color:var(--dark);margin-bottom:6px}
+.step-d{font-size:12px;color:var(--grey);line-height:1.6} /* Photo layouts */
+.photo-sec{padding:0 64px 64px}
+.photo-label-sm{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-bottom:18px;padding-top:48px}
+.ph-full{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:3px;display:block}
+.ph-full-ph{width:100%;aspect-ratio:16/9;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.ph-g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.ph-g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.ph-g21{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.ph-item{border-radius:3px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+.ph43{aspect-ratio:4/3}.ph169{aspect-ratio:16/9}.ph34{aspect-ratio:3/4}.ph32{aspect-ratio:3/2}.ph11{aspect-ratio:1/1}
+.ph-lt{color:rgba(255,255,255,.25)}.ph-dk{color:rgba(0,0,0,.2)} /* Results */
+.results-g{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.res-c{background:var(--warm);border-radius:2px;padding:20px 24px;flex:1;min-width:140px}
+.res-n{font-family:var(--fd);font-size:32px;font-weight:300;color:var(--dark);display:block;line-height:1;margin-bottom:5px}
+.res-l{font-size:9px;color:var(--grey);letter-spacing:.08em;text-transform:uppercase} /* Tags */
+.tags-r{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.ptag{font-size:11px;color:#555;background:var(--warm);padding:5px 12px;border-radius:2px} /* Full-width photo divider */
+.photo-divider{width:100%;aspect-ratio:21/9;object-fit:cover;display:block}
+.photo-divider-ph{width:100%;aspect-ratio:21/9;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.12em;text-transform:uppercase} /* Quote block */
+.quote-block{padding:64px;background:var(--dark);color:var(--dark-txt)}
+.quote-text{font-family:var(--fd);font-size:32px;font-weight:300;line-height:1.4;letter-spacing:-.01em;max-width:700px;font-style:italic}
+.quote-attr{font-size:11px;color:rgba(240,238,232,.4);letter-spacing:.08em;text-transform:uppercase;margin-top:20px} /* Next project */
+.next-proj{padding:40px 64px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:background .2s;border-top:.5px solid var(--border)}
+.next-proj:hover{background:var(--warm)}
+.next-lbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--lgrey);margin-bottom:6px}
+.next-nm{font-family:var(--fd);font-size:28px;font-weight:300;color:var(--dark)}
+.next-arr{font-size:32px;color:var(--lgrey)} /* ═══════════════ SCROLL REVEAL ═══════════════ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.v{opacity:1;transform:translateY(0)}
+.reveal-l{opacity:0;transform:translateX(-24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal-l.v{opacity:1;transform:translateX(0)}
+.d1{transition-delay:.05s}.d2{transition-delay:.1s}.d3{transition-delay:.15s}
+.d4{transition-delay:.2s}.d5{transition-delay:.25s}.d6{transition-delay:.3s} /* ═══════════════ MOCKUP BAR ═══════════════ */
+.mb{background:#2A2A28;padding:8px 16px;display:flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%}
+.dr{background:#FF5F57}.dy{background:#FEBC2E}.dg{background:#28C840}
+.ub{flex:1;background:#3A3A38;border-radius:4px;padding:4px 14px;font-size:11px;color:rgba(255,255,255,.4);text-align:center;letter-spacing:.04em} /* ═══════════════ RESPONSIVE ═══════════════ */
+@media(max-width:900px){ nav{padding:0 24px}.nav-links{display:none} .hero{grid-template-columns:1fr;gap:40px;padding:48px 24px;min-height:auto} .hero-photo{aspect-ratio:4/3}.hero-name{font-size:48px} .section{padding:52px 24px}.srv-grid{grid-template-columns:1fr} .exp-layout{grid-template-columns:1fr;gap:24px} .skl-layout{grid-template-columns:1fr;gap:24px} .ct-sec{grid-template-columns:1fr;gap:40px;padding:52px 24px} .ct-h{font-size:36px}.proj-title{font-size:48px} .proj-hero{padding:48px 24px}.case-sec{padding:40px 24px} .photo-sec{padding:0 24px 40px}.steps-g{grid-template-columns:1fr} .ph-g2,.ph-g3,.ph-g21{grid-template-columns:1fr} .next-proj{padding:28px 24px}.quote-block{padding:40px 24px} .quote-text{font-size:24px}
+} /* ════ PROJECT PAGES: hidden until JS activates ════ */
+#all-project-pages { display: none; }
+#all-project-pages.open { display: block; }
+.page { display: none; }
+.page.active { display: block; } /* ══════════════════════════════════════ SUPER ANIMATIONS
+══════════════════════════════════════ */ /* Page transition overlay */
+#page-transition { position: fixed; inset: 0; background: var(--dark); z-index: 9999; transform: scaleY(0); transform-origin: bottom; pointer-events: none;
+}
+#page-transition.animating { animation: pageOut .5s cubic-bezier(.77,0,.175,1) forwards;
+}
+#page-transition.entering { animation: pageIn .5s cubic-bezier(.77,0,.175,1) forwards;
+}
+@keyframes pageOut { 0% { transform: scaleY(0); transform-origin: bottom; } 50% { transform: scaleY(1); transform-origin: bottom; } 50.01% { transform-origin: top; } 100% { transform: scaleY(0); transform-origin: top; }
+} /* Hero text animation */
+.hero-name .char { display: inline-block; opacity: 0; transform: translateY(60px) rotate(4deg); animation: charIn .7s cubic-bezier(.23,1,.32,1) forwards;
+}
+.hero-name br + em .char { color: inherit; }
+.hero-tag { opacity: 0; animation: fadeSlideUp .8s cubic-bezier(.23,1,.32,1) .1s forwards;
+}
+.hero-role { opacity: 0; animation: fadeSlideUp .8s cubic-bezier(.23,1,.32,1) .3s forwards;
+}
+.hero-desc { opacity: 0; animation: fadeSlideUp .8s cubic-bezier(.23,1,.32,1) .5s forwards;
+}
+.edu-block { opacity: 0; animation: fadeSlideUp .8s cubic-bezier(.23,1,.32,1) .7s forwards;
+}
+@keyframes charIn { to { opacity: 1; transform: translateY(0) rotate(0deg); }
+}
+@keyframes fadeSlideUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); }
+} /* Project cards 3D hover */
+.gal-card { transform-style: preserve-3d; transition: transform .4s cubic-bezier(.23,1,.32,1), box-shadow .4s; will-change: transform;
+}
+.gal-card:hover { box-shadow: 0 30px 60px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.05);
+}
+.gal-card-inner { transform-style: preserve-3d; transition: transform .4s cubic-bezier(.23,1,.32,1);
+}
+.gal-card .gal-img img { transition: transform .6s cubic-bezier(.23,1,.32,1);
+}
+.gal-card:hover .gal-img img { transform: scale(1.06);
+} /* Glow effect on hover */
+.gal-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,0.12) 0%, transparent 60%); opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 2;
+}
+.gal-card:hover::after { opacity: 1; } /* Scroll reveal improvements */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s cubic-bezier(.23,1,.32,1), transform .8s cubic-bezier(.23,1,.32,1);
+}
+.reveal.v { opacity: 1; transform: translateY(0);
+}
+.reveal-l { transition-delay: .1s; }
+.d1 { transition-delay: 0s; }
+.d2 { transition-delay: .1s; }
+.d3 { transition-delay: .2s; }
+.d4 { transition-delay: .3s; }
+.d5 { transition-delay: .4s; } /* Contact items hover */
+.ct-item { transition: transform .3s cubic-bezier(.23,1,.32,1), background .3s;
+}
+.ct-item:hover { transform: translateX(6px);
+} /* Nav link hover underline animation */
+.nav-links a { position: relative;
+}
+.nav-links a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1px; background: var(--dark); transition: width .3s cubic-bezier(.23,1,.32,1);
+}
+.nav-links a:hover::after { width: 100%; } /* Smooth page transitions */
+.page.active { animation: pgIn .6s cubic-bezier(.23,1,.32,1) both;
+}
+@keyframes pgIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); }
+} /* Project hero parallax */
+.proj-hero-bg { transition: transform .1s linear; will-change: transform;
+} /* Section headings */
+.case-h { overflow: hidden;
+} /* Next project hover */
+.next-proj { transition: background .4s, transform .4s cubic-bezier(.23,1,.32,1);
+}
+.next-proj:hover { transform: translateY(-3px);
+} /* ══════════════════════════════════════ PROJECT PAGE ANIMATIONS
+══════════════════════════════════════ */ /* Hero entrance */
+.proj-hero-content { overflow: hidden; }
+.proj-cat { opacity: 0; transform: translateY(20px); animation: none;
+}
+.proj-title { opacity: 0; transform: translateY(30px); animation: none;
+}
+.proj-lead { opacity: 0; transform: translateY(20px); animation: none;
+}
+.back-btn { opacity: 0; transform: translateX(-16px); animation: none;
+} /* Activated when page becomes active */
+.page.active .proj-cat { animation: fadeSlideUp .7s cubic-bezier(.23,1,.32,1) .1s forwards;
+}
+.page.active .proj-title { animation: fadeSlideUp .8s cubic-bezier(.23,1,.32,1) .2s forwards;
+}
+.page.active .proj-lead { animation: fadeSlideUp .7s cubic-bezier(.23,1,.32,1) .4s forwards;
+}
+.page.active .back-btn { animation: fadeSlideLeft .6s cubic-bezier(.23,1,.32,1) .1s forwards;
+}
+@keyframes fadeSlideLeft { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); }
+} /* Case sections scroll reveal */
+.case-sec,
+.photo-sec,
+.results-g,
+.steps-g,
+.quote-block { opacity: 0; transform: translateY(40px); transition: opacity .75s cubic-bezier(.23,1,.32,1), transform .75s cubic-bezier(.23,1,.32,1);
+}
+.case-sec.v,
+.photo-sec.v,
+.results-g.v,
+.steps-g.v,
+.quote-block.v { opacity: 1; transform: translateY(0);
+} /* Stagger for results cards */
+.res-c { opacity: 0; transform: translateY(30px) scale(.96); transition: opacity .6s cubic-bezier(.23,1,.32,1), transform .6s cubic-bezier(.23,1,.32,1);
+}
+.results-g.v .res-c:nth-child(1) { opacity:1; transform:none; transition-delay:.05s; }
+.results-g.v .res-c:nth-child(2) { opacity:1; transform:none; transition-delay:.15s; }
+.results-g.v .res-c:nth-child(3) { opacity:1; transform:none; transition-delay:.25s; }
+.results-g.v .res-c:nth-child(4) { opacity:1; transform:none; transition-delay:.35s; } /* Steps stagger */
+.step-c { opacity: 0; transform: translateX(-20px); transition: opacity .6s cubic-bezier(.23,1,.32,1), transform .6s cubic-bezier(.23,1,.32,1);
+}
+.steps-g.v .step-c:nth-child(1) { opacity:1; transform:none; transition-delay:.0s; }
+.steps-g.v .step-c:nth-child(2) { opacity:1; transform:none; transition-delay:.08s; }
+.steps-g.v .step-c:nth-child(3) { opacity:1; transform:none; transition-delay:.16s; }
+.steps-g.v .step-c:nth-child(4) { opacity:1; transform:none; transition-delay:.24s; }
+.steps-g.v .step-c:nth-child(5) { opacity:1; transform:none; transition-delay:.32s; }
+.steps-g.v .step-c:nth-child(6) { opacity:1; transform:none; transition-delay:.40s; } /* Photo sections - images scale in */
+.photo-sec img { opacity: 0; transform: scale(.97); transition: opacity .8s cubic-bezier(.23,1,.32,1), transform .8s cubic-bezier(.23,1,.32,1);
+}
+.photo-sec.v img { opacity: 1; transform: scale(1);
+}
+.photo-sec.v img:nth-child(2) { transition-delay: .1s; }
+.photo-sec.v img:nth-child(3) { transition-delay: .2s; }
+.photo-sec.v img:nth-child(4) { transition-delay: .3s; } /* Photo label slide in */
+.photo-label-sm { opacity: 0; transform: translateX(-12px); transition: opacity .5s cubic-bezier(.23,1,.32,1), transform .5s cubic-bezier(.23,1,.32,1);
+}
+.photo-sec.v .photo-label-sm { opacity: 1; transform: translateX(0);
+} /* Quote block special */
+.quote-text { opacity: 0; transform: translateY(16px); transition: opacity .8s cubic-bezier(.23,1,.32,1) .1s, transform .8s cubic-bezier(.23,1,.32,1) .1s;
+}
+.quote-block.v .quote-text { opacity: 1; transform: translateY(0); }
+.quote-attr { opacity: 0; transition: opacity .6s .4s;
+}
+.quote-block.v .quote-attr { opacity: 1; } /* Tags pop in */
+.ptag { opacity: 0; transform: scale(.9); transition: opacity .4s, transform .4s cubic-bezier(.23,1,.32,1); display: inline-block;
+}
+.tags-r.v .ptag { opacity: 1; transform: scale(1); }
+.tags-r.v .ptag:nth-child(1) { transition-delay: .0s; }
+.tags-r.v .ptag:nth-child(2) { transition-delay: .05s; }
+.tags-r.v .ptag:nth-child(3) { transition-delay: .10s; }
+.tags-r.v .ptag:nth-child(4) { transition-delay: .15s; }
+.tags-r.v .ptag:nth-child(5) { transition-delay: .20s; }
+.tags-r { opacity: 0; transition: opacity .01s;
+}
+.tags-r.v { opacity: 1; } /* Next project hover lift */
+.next-proj { transition: background .4s, transform .4s cubic-bezier(.23,1,.32,1), box-shadow .4s;
+}
+.next-proj:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+</style>  <link rel="preload" as="image" href="images/mockup_razdatka.jpg">
+  <link rel="preload" as="image" href="images/mockup_catalog.jpg">
+  <link rel="preload" as="image" href="images/img_069.jpg">
+  <link rel="preload" as="image" href="images/img_070.jpg">
+  <link rel="preload" as="image" href="images/img_088.jpg">
+  <link rel="preload" as="image" href="images/img_089.jpg">
+  <link rel="preload" as="image" href="images/img_096.jpg">
+</head><body><!-- MOCKUP BAR --><!-- VERSION:3.1 --><div class="mb"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><div class="ub" id="urlBar">elizaveta.design</div></div><!-- NAV --><nav><a class="nav-logo" onclick="goHome()">Elizaveta N.</a><ul class="nav-links"><li><a onclick="goHome()">Обо мне</a></li><li><a onclick="scrollSec('services')">Услуги</a></li><li><a onclick="scrollSec('gallery')">Работы</a></li><li><a onclick="scrollSec('exp')">Опыт</a></li></ul><a class="nav-cta" href="https://t.me/ll2aveta" target="_blank">Связаться</a></nav><!-- ════════════════════════════════════ ГЛАВНАЯ
+════════════════════════════════════ --><div class="page active" id="page-home"><section class="hero"><div><span class="hero-tag">Brand Designer · Brand Manager</span><h1 class="hero-name">Никифорова<br><em>Елизавета</em></h1><p class="hero-role">Брендинг · Айдентика · Digital · Одежда</p><p class="hero-desc">Формирую бренды через стратегию и визуальную систему — от позиционирования до упаковки, digital-среды и продаж.</p><div class="edu-block"><div class="edu-text"><strong>РЭУ им. Г. В. Плеханова · Факультет «Капитаны»</strong> Менеджмент в инновационном и социальном предпринимательстве </div></div><div class="hero-actions"><button class="btn-p" onclick="scrollSec('gallery')">Посмотреть работы</button><button class="btn-g">Скачать CV</button></div><div class="hero-stats"><div><span class="stat-num">5+</span><span class="stat-lbl">Проектов</span></div><div><span class="stat-num">1</span><span class="stat-lbl">Грант</span></div><div><span class="stat-num">19</span><span class="stat-lbl">Лет</span></div></div></div><div class="hero-photo"><img src="images/img_000.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center top;" alt="Никифорова Елизавета"><div class="photo-label">Moscow · 2025</div></div></section><!-- SERVICES --><section class="section" id="services"><div class="sec-hd"><span class="sec-t">Услуги</span><span class="sec-n">02</span></div><div class="srv-grid"><div class="srv-card reveal d1"><div class="srv-nm">Брендинг & Айдентика</div><div class="srv-ds">Визуальная система, логотип, фирменные материалы — от идеи до готовой системы.</div></div><div class="srv-card reveal d2"><div class="srv-nm">Упаковка</div><div class="srv-ds">Дизайн упаковки для товаров — этикетки, коробки, мерч.</div></div><div class="srv-card reveal d3"><div class="srv-nm">Дизайн одежды</div><div class="srv-ds">Фирменная одежда, мерч и визуальный стиль для fashion-брендов.</div></div><div class="srv-card reveal d4"><div class="srv-nm">Digital & SMM</div><div class="srv-ds">Постеры, баннеры, stories и контент для социальных сетей.</div></div><div class="srv-card reveal d5"><div class="srv-nm">Презентации</div><div class="srv-ds">Бизнес-презентации, питч-деки и раздаточные материалы.</div></div><div class="srv-card reveal d6"><div class="srv-nm">Полиграфия</div><div class="srv-ds">Визитки, листовки, афиши и фирменные носители для офлайн.</div></div></div></section><!-- GALLERY --><section class="section" id="gallery"><div class="sec-hd"><span class="sec-t">Галерея работ</span><span class="sec-n">03</span></div><div class="gal-grid"><!-- КРАЙ СВЕТА --><div class="gal-card reveal d1" data-project="krai" onclick="openProject('krai')" style="cursor:pointer"><div class="slider-wrap" data-slider="krai"><div class="slider-track"><div class="slide"><div class="slide-bg" style="background:#1A1A12;padding:0;overflow:hidden"><img loading="lazy" src="images/img_001.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Логотип Край Света"></div><div class="slide-overlay"><span class="slide-overlay-txt">Логотип & Айдентика</span></div></div><div class="slide"><div class="slide-bg" style="background:#FBF5E6;padding:0;overflow:hidden"><img loading="lazy" src="images/img_002.jpg" style="width:100%;height:100%;object-fit:contain;background:#F0EDE6;" alt="Этикетка мёд кипрейный"></div><div class="slide-overlay"><span class="slide-overlay-txt">Этикетка — Мёд кипрейный</span></div></div><div class="slide"><div class="slide-bg" style="background:#F0EAE0;padding:0;overflow:hidden"><img loading="lazy" src="images/img_003.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Этикетка мясо"></div><div class="slide-overlay"><span class="slide-overlay-txt">Этикетка — Мясо кабана</span></div></div><div class="slide"><div class="slide-bg" style="background:#F2EFE9;padding:0;overflow:hidden"><img loading="lazy" src="images/img_004.jpg" style="width:100%;height:100%;object-fit:contain;background:#F0EDE6;" alt="Бомбер — спина"></div><div class="slide-overlay"><span class="slide-overlay-txt">Мерч — Бомбер, спина</span></div></div><div class="slide"><div class="slide-bg" style="background:#F2EFE9;padding:0;overflow:hidden"><img loading="lazy" src="images/img_005.jpg" style="width:100%;height:100%;object-fit:contain;background:#F0EDE6;" alt="Бомбер — перед"></div><div class="slide-overlay"><span class="slide-overlay-txt">Мерч — Бомбер, перед</span></div></div><div class="slide"><div class="slide-bg" style="background:#FAFAF8;padding:0;overflow:hidden"><img loading="lazy" src="images/img_006.jpg" style="width:100%;height:100%;object-fit:cover;object-position:top left;" alt="Отчётность"></div><div class="slide-overlay"><span class="slide-overlay-txt">Ведение отчётности</span></div></div></div><div class="slider-dots" id="dots-krai"></div></div><div class="gal-meta"><div><div class="gal-title">Край Света</div><div class="gal-sub">Дикие натуральные продукты</div></div><span class="gal-tag">Брендинг</span><button class="view-case" onclick="openProject('krai')">Посмотреть кейс <span style="font-size:13px">→</span></button></div></div><!-- LOW FREQUENCY --><div class="gal-card reveal d2" data-project="low" onclick="openProject('low')" style="cursor:pointer"><div class="slider-wrap" data-slider="low"><div class="slider-track"><div class="slide"><div class="slide-bg" style="background:#0A0A08;padding:0;overflow:hidden"><img loading="lazy" src="images/img_007.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center;" alt="Low Frequency мокап постеры"></div><div class="slide-overlay"><span class="slide-overlay-txt">Серия постеров — Members Only</span></div></div></div><div class="slider-dots" id="dots-low"></div></div><div class="gal-meta"><div><div class="gal-title">Low Frequency</div><div class="gal-sub">Event-визуал · постеры</div></div><span class="gal-tag">Event</span><button class="view-case" onclick="openProject('low')">Посмотреть кейс <span style="font-size:13px">→</span></button></div></div><!-- ПОЛИГРАФИЯ --><div class="gal-card reveal d3" data-project="poly" onclick="openProject('poly')" style="cursor:pointer"><div class="slider-wrap" data-slider="poly"><div class="slider-track"><div class="slide"><div class="slide-bg" style="background:#E8E5DE;padding:0;overflow:hidden"><img loading="lazy" src="images/img_008.svg" style="width:100%;height:100%;object-fit:contain;background:#F0EDE6;" alt="Мокап визиток — Румянцево"></div><div class="slide-overlay"><span class="slide-overlay-txt">Румянцевские Угодья — лицевая и оборотная</span></div></div><div class="slide"><div class="slide-bg" style="background:#E8E5DE;padding:0;overflow:hidden"><img loading="lazy" src="images/img_009.svg" style="width:100%;height:100%;object-fit:contain;background:#F0EDE6;" alt="Мокап визиток — Авдулов Никифоров"></div><div class="slide-overlay"><span class="slide-overlay-txt">Авдулов и Никифоров — персональные визитки</span></div></div><div class="slide"><div class="slide-bg" style="background:#1A0808;padding:0;overflow:hidden"><img loading="lazy" src="images/img_010.jpg" style="width:100%;height:100%;object-fit:contain;background:#F0EDE6;" alt="Southboy афиша"></div><div class="slide-overlay"><span class="slide-overlay-txt">Southboy @ Bassment — концертная афиша</span></div></div><div class="slide"><div class="slide-bg" style="background:#E0F5F2;padding:0;overflow:hidden"><img loading="lazy" src="images/img_011.jpg" style="width:100%;height:100%;object-fit:contain;background:#F0EDE6;" alt="QuizCap бейдж"></div><div class="slide-overlay"><span class="slide-overlay-txt">QuizCap — бейдж организатора</span></div></div></div><div class="slide"><div class="slide-bg" style="background:#1A0808;padding:0;overflow:hidden"><img loading="lazy" src="images/img_012.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center top;" alt="Southboy афиша"></div><div class="slide-overlay"><span class="slide-overlay-txt">Southboy @ Bassment — афиша концерта</span></div></div><div class="slider-dots" id="dots-poly"></div></div><div class="gal-meta"><div><div class="gal-title">Полиграфия</div><div class="gal-sub">Визитки · афиши · печать</div></div><span class="gal-tag">Print</span><button class="view-case" onclick="openProject('poly')">Посмотреть кейс <span style="font-size:13px">→</span></button></div></div><!-- ОДЕЖДА --><div class="gal-card reveal d4" data-project="cloth" onclick="openProject('cloth')" style="cursor:pointer"><div class="slider-wrap" data-slider="cloth"><div class="slider-track"><div class="slide"><div class="slide-bg" style="background:#F4F1EB;padding:0;overflow:hidden"><img loading="lazy" src="images/img_013.jpg" style="width:100%;height:100%;object-fit:contain;background:#F0EDE6;" alt="Бомбер спина"></div><div class="slide-overlay"><span class="slide-overlay-txt">Бомбер Край Света — спина</span></div></div><div class="slide"><div class="slide-bg" style="background:#F4F1EB;padding:0;overflow:hidden"><img loading="lazy" src="images/img_014.jpg" style="width:100%;height:100%;object-fit:contain;background:#F0EDE6;" alt="Бомбер перед"></div><div class="slide-overlay"><span class="slide-overlay-txt">Бомбер Край Света — перед</span></div></div><div class="slide"><div class="slide-bg" style="background:#F0EDE6;padding:0;overflow:hidden"><img loading="lazy" src="images/img_015.jpg" style="width:100%;height:100%;object-fit:contain;background:#F0EDE6;" alt="Свитшот"></div><div class="slide-overlay"><span class="slide-overlay-txt">Свитшот — Край Света</span></div></div></div><div class="slider-dots" id="dots-cloth"></div></div><div class="gal-meta"><div><div class="gal-title">Дизайн одежды</div><div class="gal-sub">Мерч · фирменная одежда</div></div><span class="gal-tag">Fashion</span><button class="view-case" onclick="openProject('cloth')">Посмотреть кейс <span style="font-size:13px">→</span></button></div></div><!-- ПРЕЗЕНТАЦИИ --><div class="gal-card reveal d5" data-project="pres" onclick="openProject('pres')" style="cursor:pointer"><div class="slider-wrap" data-slider="pres"><div class="slider-track"><div class="slide"><div class="slide-bg" style="background:#E8F6F4;padding:0;overflow:hidden"><img loading="lazy" src="images/img_016.jpg" style="width:100%;height:100%;object-fit:contain;background:#E8F6F4;" alt="QuizCap"></div><div class="slide-overlay"><span class="slide-overlay-txt">QuizCap — питч-дек интеллектуальной игры</span></div></div><div class="slide"><div class="slide-bg" style="background:#F5F0E0;padding:0;overflow:hidden"><img loading="lazy" src="images/img_017.jpg" style="width:100%;height:100%;object-fit:contain;background:#F5F0E0;" alt="FoodMap"></div><div class="slide-overlay"><span class="slide-overlay-txt">FoodMap — питч-дек стартапа</span></div></div><div class="slide"><div class="slide-bg" style="background:#12101E;padding:0;overflow:hidden"><img loading="lazy" src="images/img_018.jpg" style="width:100%;height:100%;object-fit:contain;background:#12101E;" alt="STAG"></div><div class="slide-overlay"><span class="slide-overlay-txt">STAG — аналитика и инфографика</span></div></div><div class="slide"><div class="slide-bg" style="background:#EDEAE2;padding:0;overflow:hidden"><img loading="lazy" src="images/img_019.jpg" style="width:100%;height:100%;object-fit:contain;background:#EDEAE2;" alt="Край Света прибыль"></div><div class="slide-overlay"><span class="slide-overlay-txt">Край Света — финансовые результаты</span></div></div></div><div class="slider-dots" id="dots-pres"></div></div><div class="gal-meta"><div><div class="gal-title">Бизнес-презентации</div><div class="gal-sub">Питч-деки · раздаточные материалы</div></div><span class="gal-tag">Pres</span><button class="view-case" onclick="openProject('pres')">Посмотреть кейс <span style="font-size:13px">→</span></button></div></div></div></section><!-- EXPERIENCE --><section class="section" id="exp"><div class="sec-hd"><span class="sec-t">Опыт</span><span class="sec-n">04</span></div><div class="exp-layout"><p class="exp-intro reveal">Реальные проекты с измеримым результатом — от брендбука до гранта</p><div class="exp-list"><div class="exp-item reveal-l d1"><span class="exp-year">2026</span><div><div class="exp-nm">Край Света — Дикие натуральные продукты</div><div class="exp-role">Brand Designer · Стратег</div><div class="exp-desc">Визуальная система, упаковка, брендбук, стратегия и ведение отчётности. 1 место + грант.</div><div class="exp-tags"><span class="etag">Брендинг</span><span class="etag">Упаковка</span><span class="etag">Стратегия</span><span class="etag">Отчётность</span></div></div></div><div class="exp-item reveal-l d2"><span class="exp-year">2024</span><div><div class="exp-nm">SkHome — Маркетплейсы</div><div class="exp-role">Brand Manager</div><div class="exp-desc">Ведение ЛК, аналитика и отчётность, карточки товаров.</div><div class="exp-tags"><span class="etag">Маркетплейсы</span><span class="etag">Аналитика</span></div></div></div><div class="exp-item reveal-l d3"><span class="exp-year">2025</span><div><div class="exp-nm">Low Frequency — Event-визуал</div><div class="exp-role">Visual Designer</div><div class="exp-desc">Серия постеров для ночных музыкальных событий.</div><div class="exp-tags"><span class="etag">Постеры</span><span class="etag">Event</span></div></div></div><div class="exp-item reveal-l d4"><span class="exp-year">2026</span><div><div class="exp-nm">Охотничье хозяйство — Румянцево</div><div class="exp-role">Graphic Designer</div><div class="exp-desc">Визитки и фирменные материалы.</div><div class="exp-tags"><span class="etag">Полиграфия</span><span class="etag">Фирменный стиль</span></div></div></div></div></div></section><!-- SKILLS --><section class="section"><div class="sec-hd"><span class="sec-t">Навыки</span><span class="sec-n">05</span></div><div class="skl-layout"><p class="skl-intro reveal">Работаю на стыке дизайна, стратегии и digital</p><div class="skl-grid reveal d2"><div class="ski"><div class="skd"></div><span class="skn">Figma</span><span class="skc">Design</span></div><div class="ski"><div class="skd"></div><span class="skn">Photoshop</span><span class="skc">Design</span></div><div class="ski"><div class="skd"></div><span class="skn">Canva</span><span class="skc">Design</span></div><div class="ski"><div class="skd"></div><span class="skn">Google Workspace</span><span class="skc">Productivity</span></div><div class="ski"><div class="skd"></div><span class="skn">Open AI / Cloud</span><span class="skc">AI</span></div><div class="ski"><div class="skd"></div><span class="skn">Microsoft Office</span><span class="skc">Productivity</span></div><div class="ski"><div class="skd"></div><span class="skn">Бренд-стратегия</span><span class="skc">Strategy</span></div><div class="ski"><div class="skd"></div><span class="skn">Анализ рынка</span><span class="skc">Strategy</span></div></div></div></section><!-- CONTACT --><section class="ct-sec" id="contact"><div class="reveal"><h2 class="ct-h">Готова к<br>новому проекту</h2><p class="ct-sub">Брендинг, упаковка, одежда, презентации и digital. Пишите — обсудим задачу.</p></div><div class="ct-links reveal d2"><a class="ct-item" href="https://t.me/ll2aveta" target="_blank"><span class="ct-type">Telegram</span><span class="ct-val">@ll2aveta</span><span class="ct-arr">↗</span></a><a class="ct-item" href="mailto:liza.veta.704@mail.ru"><span class="ct-type">Email</span><span class="ct-val">liza.veta.704@mail.ru</span><span class="ct-arr">↗</span></a><a class="ct-item" href="tel:+79263539126"><span class="ct-type">Телефон</span><span class="ct-val">+7 926 353-91-26</span><span class="ct-arr">↗</span></a></div></section><footer class="ft"><span class="ft-t">© 2026 Никифорова Елизавета</span><span class="ft-t">Brand Designer & Brand Manager</span></footer></div><div id="all-project-pages" style="display:none"><!-- ════════════════════════════════════ ПРОЕКТ: КРАЙ СВЕТА
+════════════════════════════════════ --><div class="page" id="page-krai"><!-- HERO --><div class="proj-hero"><div class="proj-hero-bg"><img loading="lazy" src="images/img_020.jpg" style="width:100%;height:100%;object-fit:cover;opacity:0.55;filter:brightness(0.45) contrast(1.1);" alt=""></div><div class="proj-hero-overlay"></div><div class="proj-hero-content"><button class="back-btn" onclick="goHome()">← Все проекты</button><div class="proj-cat">Брендинг · Упаковка · Мерч · Отчётность</div><h1 class="proj-title">Край<br><em>Света</em></h1><p class="proj-lead">Дикие натуральные продукты — бренд мёда и дикого мяса с собственной пасеки. Полная визуальная система с нуля: от позиционирования до полки, digital-среды и фирменной одежды.</p></div></div><!-- О ПРОЕКТЕ --><div class="case-sec"><div class="case-label"><span class="case-label-num">01</span> О проекте</div><h2 class="case-title">Честный бренд<br>в нечестном рынке</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:8px"><div><p class="cb-text"><strong style="color:var(--dark);font-weight:500">Что это за бренд.</strong> «Край света» — натуральные продукты в ограниченных партиях. Мёд, продукты пчеловодства и дикое мясо, собранные в цельную коллекцию простых, сильных и самобытных позиций.</p><p class="cb-text" style="margin-top:16px"><strong style="color:var(--dark);font-weight:500">Задача.</strong> Рынок мёда и дикого мяса в России перенасыщён «серыми» производителями. Задача — создать бренд, который выглядит честно, выделяется на полке и убеждает с первого взгляда.</p></div><div><p class="cb-text"><strong style="color:var(--dark);font-weight:500">Моя роль.</strong> Я отвечала за визуальную составляющую проекта: разработку логотипа, фирменного стиля, упаковки и брендбука. Параллельно вела финансовую отчётность и аналитику по проекту.</p><div class="tags-r" style="margin-top:20px"><span class="ptag">Визуальная система</span><span class="ptag">Упаковка</span><span class="ptag">Мерч</span><span class="ptag">Брендбук</span><span class="ptag">Отчётность</span></div></div></div></div><!-- РЕЗУЛЬТАТ (сразу после О проекте) --><div class="case-sec"><div class="case-label"><span class="case-label-num">02</span> Результат</div><h2 class="case-title">1 место и грант<br>на развитие</h2><p class="cb-text">Проект вышел на конкурс «Лига предпринимательства» с полноценной брендовой системой. Жюри отметили профессиональный уровень упаковки и подачи. Бренд получил финансирование 120 000 ₽.</p><div class="results-g"><div class="res-c"><span class="res-n">1</span><span class="res-l">Место в конкурсе</span></div><div class="res-c"><span class="res-n">120 000 ₽</span><span class="res-l">Грант</span></div><div class="res-c"><span class="res-n">20</span><span class="res-l">Стр. брендбука</span></div></div></div><!-- ПРОДУКЦИЯ — реальные фото --><div class="photo-sec"><div class="photo-label-sm">Продукция</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:start"><img loading="lazy" src="images/img_021.jpg" style="width:100%;border-radius:6px;display:block;max-height:400px;object-fit:cover;" alt="Сушёное мясо лося"><img loading="lazy" src="images/img_022.jpg" style="width:100%;border-radius:6px;display:block;max-height:400px;object-fit:cover;" alt="Кипрейный мёд"><img loading="lazy" src="images/img_023.jpg" style="width:100%;border-radius:6px;display:block;max-height:400px;object-fit:cover;" alt="Набор мяса"></div></div><!-- ПРОЦЕСС --><div class="case-sec"><div class="case-label"><span class="case-label-num">03</span> Процесс работы</div><h2 class="case-title">От идеи — до системы</h2><p class="cb-text">Работа шла параллельно по шести трекам. Стратегия и аналитика разрабатывались одновременно с визуальной системой.</p><div class="steps-g" style="margin-top:28px"><div class="step-c"><span class="step-n">Шаг 01</span><div class="step-t">Исследование рынка</div><div class="step-d">Анализ рынка мёда и мяса в РФ, конкурентный аудит, позиционирование</div></div><div class="step-c"><span class="step-n">Шаг 02</span><div class="step-t">Платформа бренда</div><div class="step-d">Ценности, миссия, УТП, тон коммуникации, целевая аудитория</div></div><div class="step-c"><span class="step-n">Шаг 03</span><div class="step-t">Визуальная система</div><div class="step-d">Логотип (маскот Тихон), цвета, шрифты, брендбук на 20 страниц</div></div><div class="step-c"><span class="step-n">Шаг 04</span><div class="step-t">Упаковка</div><div class="step-d">Этикетки мяса и мёда, крафтовые пакеты, стеклянные банки</div></div><div class="step-c"><span class="step-n">Шаг 05</span><div class="step-t">Мерч & Одежда</div><div class="step-d">Фирменный бомбер с авторскими принтами для команды</div></div><div class="step-c"><span class="step-n">Шаг 06</span><div class="step-t">Отчётность</div><div class="step-d">Финансовая аналитика, отчёты по проекту, питч-дек для конкурса</div></div></div></div><!-- АЙДЕНТИКА --><div class="photo-sec"><div class="photo-label-sm">Логотип & Айдентика</div><div class="ph-g2" style="margin-bottom:10px"><img loading="lazy" src="images/img_024.jpg" style="aspect-ratio:16/9;width:100%;object-fit:cover;border-radius:3px;" alt="Логотип"><img loading="lazy" src="images/img_025.jpg" style="aspect-ratio:16/9;width:100%;object-fit:cover;border-radius:3px;" alt="Цветовая палитра"></div><div class="ph-g3"><img loading="lazy" src="images/img_026.jpg" style="aspect-ratio:16/9;width:100%;object-fit:cover;border-radius:3px;" alt="Применение логотипа"><img loading="lazy" src="images/img_027.jpg" style="aspect-ratio:16/9;width:100%;object-fit:cover;border-radius:3px;" alt="Типографика"><img loading="lazy" src="images/img_028.jpg" style="aspect-ratio:16/9;width:100%;object-fit:cover;border-radius:3px;" alt="Фирменные элементы"></div></div><!-- УПАКОВКА — только верхние 2 --><div class="photo-sec"><div class="photo-label-sm">Упаковка & Этикетки</div><div class="ph-g2"><img loading="lazy" src="images/img_029.jpg" style="aspect-ratio:16/9;width:100%;object-fit:contain;background:#FBF5E6;border-radius:3px;" alt="Этикетка — Мёд кипрейный"><img loading="lazy" src="images/img_030.jpg" style="aspect-ratio:16/9;width:100%;object-fit:contain;background:#F5F0E5;border-radius:3px;" alt="Этикетка — Мясо кабана"></div></div><!-- МЕРЧ --><div class="photo-sec"><div class="photo-label-sm">Мерч & Фирменная одежда</div><div class="ph-g2"><img loading="lazy" src="images/img_031.jpg" style="aspect-ratio:3/4;width:100%;object-fit:contain;background:#F4F1EB;border-radius:3px;" alt="Бомбер — спина"><img loading="lazy" src="images/img_032.jpg" style="aspect-ratio:3/4;width:100%;object-fit:contain;background:#F4F1EB;border-radius:3px;" alt="Бомбер — перед"></div></div><!-- ПРИМЕНЕНИЕ БРЕНДА --><div class="photo-sec"><div class="photo-label-sm">Применение бренда</div><img loading="lazy" src="images/img_033.jpg" style="width:100%;border-radius:6px;display:block;margin-bottom:10px;object-fit:cover;" alt="Буклет Край Света"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:0"><img loading="lazy" src="images/img_034.jpg" style="width:100%;border-radius:6px;display:block;object-fit:cover;" alt="Листовка Край Света"><img loading="lazy" src="images/img_035.jpg" style="width:100%;border-radius:6px;display:block;object-fit:cover;" alt="Стенд Край Света"></div></div><div class="case-sec"><div class="case-label"><span class="case-label-num">04</span> Брендбук</div><h2 class="case-title">20 страниц системы</h2><p class="cb-text">Полный брендбук охватывает логотип, цвета, типографику, фирменные элементы, упаковку и мерч.</p></div><div style="padding:0 64px 24px"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px"><img loading="lazy" src="images/img_036.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.1);" alt="Брендбук стр.1"><img loading="lazy" src="images/img_037.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.1);" alt="Брендбук стр.9"><img loading="lazy" src="images/img_038.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.1);" alt="Брендбук стр.15"><img loading="lazy" src="images/img_039.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.1);" alt="Брендбук стр.20"></div><a href="https://drive.google.com/file/d/1gr4hOMKgHQv3rRyYg1cyRKMPrFxNPa1R/view?usp=drivesdk" download style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--dark);text-decoration:none;border:1px solid var(--border);border-radius:2px;padding:10px 20px;"> ↓ Скачать брендбук (PDF) </a></div><!-- АРТЕФАКТЫ — 4 страницы + скачать --><div class="case-sec"><div class="case-label"><span class="case-label-num">05</span> Материалы проекта</div><h2 class="case-title">Презентация артефактов</h2><p class="cb-text">Исследования, стратегия, финансовые результаты и партнёрские материалы.</p></div><div style="padding:0 64px 24px"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px"><img loading="lazy" src="images/img_040.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.1);" alt="Артефакты стр.01"><img loading="lazy" src="images/img_041.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.1);" alt="Артефакты стр.02"><img loading="lazy" src="images/img_042.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.1);" alt="Артефакты стр.03"><img loading="lazy" src="images/img_043.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.1);" alt="Артефакты стр.04"></div><a href="https://drive.google.com/file/d/1jxqI9wmVO84cvodzxJodtUOktS3aYn1u/view?usp=drivesdk" target="_blank" style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--dark);text-decoration:none;border:1px solid var(--border);border-radius:2px;padding:10px 20px;"> ↓ Скачать презентацию (PDF) </a></div><!-- РАЗДАТКА — 4 страницы --><div class="case-sec"><div class="case-label"><span class="case-label-num">06</span> Раздаточный материал</div><h2 class="case-title">Анализ рынка мёда и мяса</h2><p class="cb-text">Исследование рынка, конкурентный аудит и позиционирование — раздаточный материал для конкурса.</p></div><div style="padding:0 64px 24px"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px"><img loading="lazy" src="images/img_044.jpg" style="width:100%;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.1);" alt="Раздатка стр.1"><img loading="lazy" src="images/img_045.jpg" style="width:100%;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.1);" alt="Раздатка стр.2"><img loading="lazy" src="images/img_046.jpg" style="width:100%;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.1);" alt="Раздатка стр.3"><img loading="lazy" src="images/img_047.jpg" style="width:100%;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.1);" alt="Раздатка стр.4"></div><a href="https://drive.google.com/file/d/18YMvJfSu1tX4NR9Hllmt7F-IG7OBpJx4/view?usp=drivesdk" target="_blank" style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--dark);text-decoration:none;border:1px solid var(--border);border-radius:2px;padding:10px 20px;"> ↓ Скачать раздатку (PDF) </a></div><!-- ЦИТАТА --><div class="quote-block"><p class="quote-text">«Честный бренд в нечестном рынке — это и есть главное конкурентное преимущество»</p><p class="quote-attr">Концепция позиционирования · Край Света · 2026</p></div><!-- СЛЕДУЮЩИЙ --><!-- ФИНАЛЬНАЯ ПРЕЗЕНТАЦИЯ --><div class="photo-sec"><div class="photo-label-sm">Финальная презентация</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;"><img loading="lazy" src="images/img_048.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="Презентация стр.1"><img loading="lazy" src="images/img_049.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="Презентация стр.2"><img loading="lazy" src="images/img_050.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="Презентация стр.3"><img loading="lazy" src="images/img_051.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="Презентация стр.4"><img loading="lazy" src="images/img_052.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="Аналитика — Прибыль и продажи"><img loading="lazy" src="images/img_053.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="Аналитика — Недели"><img loading="lazy" src="images/img_054.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="Анализ конкурентов"></div><a href="https://drive.google.com/file/d/1M5NfVeaHPIAQtcXe6lr7nKfOh5hyalKN/view?usp=drivesdk" target="_blank" style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:#1a1a1a;color:#fff;text-decoration:none;border-radius:4px;font-size:13px;letter-spacing:0.05em;"> ↓ Скачать презентацию (PDF) </a></div><div class="next-proj" onclick="openProject('low')"><div><div class="next-lbl">Следующий проект</div><div class="next-nm">Low Frequency</div></div><span class="next-arr">→</span></div></div><div class="page" id="page-low"><div class="proj-hero"><div class="proj-hero-bg"><img loading="lazy" src="images/img_055.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;opacity:0.55;filter:brightness(0.6) contrast(1.1);" alt="Low Frequency фон"></div><div class="proj-hero-overlay"></div><div class="proj-hero-content"><button class="back-btn" onclick="goHome()">← Все проекты</button><div class="proj-cat">Event · Постеры · SMM · Visual Design</div><h1 class="proj-title">Low<br><em>Frequency</em></h1><p class="proj-lead">Серия визуальных постеров для закрытых ночных событий. Единый язык для трёх вариантов — монохром, смаз, зелёный акцент как фирменный маркер.</p></div></div><div class="photo-sec"><div class="photo-label-sm">Серия постеров — три варианта</div><div class="ph-g3"><img loading="lazy" src="images/img_056.jpg" style="aspect-ratio:3/4;width:100%;object-fit:cover;border-radius:3px;" alt="Постер 1"><img loading="lazy" src="images/img_057.jpg" style="aspect-ratio:3/4;width:100%;object-fit:cover;border-radius:3px;" alt="Постер 2"><img loading="lazy" src="images/img_058.jpg" style="aspect-ratio:3/4;width:100%;object-fit:cover;border-radius:3px;" alt="Постер 3"></div></div><div class="case-sec"><div class="case-label"><span class="case-label-num">01</span> Задача</div><h2 class="case-title">Создать визуальный язык для закрытых событий</h2><p class="case-text">Нужна серия постеров для ночных мероприятий формата Members Only. Визуал должен передавать закрытость и энергию события без лишних слов.</p><p class="case-text" style="margin-top:16px">Три варианта для разных контекстов: тёмный — для основного канала, светлый — для анонсов в светлых аккаунтах, нейтральный — для мест с нейтральным фоном.</p><div class="tags-r"><span class="ptag">Event-визуал</span><span class="ptag">SMM</span><span class="ptag">Типографика</span><span class="ptag">Монохром</span><span class="ptag">Members Only</span></div></div><div class="quote-block"><p class="quote-text">«Закрытость — это не тайна. Это стиль. Визуал должен отбирать аудиторию ещё до афиши»</p><p class="quote-attr">Концепция · Low Frequency</p></div><div class="case-sec"><div class="case-label"><span class="case-label-num">02</span> Процесс</div><h2 class="case-title">Смаз, монохром и зелёный акцент</h2><p class="case-text">Размытая фотография человека в движении передаёт ощущение ночи. Крупная конденсированная типографика читается в сторис. Зелёный акцент — единственный цвет в системе, он становится фирменным маркером серии.</p><div class="steps-g"><div class="step-c"><span class="step-n">Шаг 01</span><div class="step-t">Концепция</div><div class="step-d">Настроение, референсы, выбор визуального направления</div></div><div class="step-c"><span class="step-n">Шаг 02</span><div class="step-t">Типографика</div><div class="step-d">Шрифт, сетка постера, иерархия — дата, время, название, статус</div></div><div class="step-c"><span class="step-n">Шаг 03</span><div class="step-t">Три варианта</div><div class="step-d">Тёмный, светлый, нейтральный — единая система для разных площадок</div></div></div></div><div class="case-sec"><div class="case-label"><span class="case-label-num">03</span> Результат</div><h2 class="case-title">Узнаваемая серия с единым характером</h2><p class="case-text">Три постера работают как система, но каждый самостоятелен. Читаются в печати, сторис и анонсах мероприятий одинаково хорошо.</p><div class="results-g"><div class="res-c"><span class="res-n">3</span><span class="res-l">Постера в серии</span></div><div class="res-c"><span class="res-n">Members Only</span><span class="res-l">Формат событий</span></div><div class="res-c"><span class="res-n">SMM+Print</span><span class="res-l">Носители</span></div></div><div class="tags-r"><span class="ptag">Постеры</span><span class="ptag">Event</span><span class="ptag">Монохром</span><span class="ptag">Типографика</span><span class="ptag">SMM</span></div></div><div class="next-proj" onclick="openProject('poly')"><div><div class="next-lbl">Следующий проект</div><div class="next-nm">Полиграфия</div></div><span class="next-arr">→</span></div></div><!-- ════════════════════════════════════ ПРОЕКТ: ПОЛИГРАФИЯ
+════════════════════════════════════ --><div class="page" id="page-poly">
+<!-- HERO -->
+<div class="proj-hero" style="background:#fff;min-height:44vh;display:flex;align-items:stretch;position:relative;overflow:hidden;">
+  <div style="flex:0 0 480px;display:flex;flex-direction:column;justify-content:center;padding:48px 48px;position:relative;z-index:2;">
+    <span class="proj-tag" style="color:#888;">Полиграфия · Печать · Брендинг</span>
+    <h1 class="proj-title" style="color:#1a1a18;">Полиграфия</h1>
+    <p class="proj-sub" style="color:#555;">Полный цикл — от концепции до производства</p>
+  </div>
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:32px;padding:32px 48px 32px 0;">
+    <img src="images/mockup_razdatka.jpg" style="height:300px;width:auto;object-fit:contain;border-radius:4px;box-shadow:0 8px 40px rgba(0,0,0,0.12);transform:rotate(-3deg) translateY(10px);" alt="Раздатка мокап">
+    <img src="images/mockup_catalog.jpg" style="height:260px;width:auto;object-fit:contain;border-radius:4px;box-shadow:0 8px 40px rgba(0,0,0,0.10);transform:rotate(2deg) translateY(-8px);" alt="Каталог мокап">
+  </div>
+</div>
+<!-- О ПРОЕКТЕ -->
+<div class="case-sec">
+  <div class="case-label"><span class="case-label-num">01</span> О проекте</div>
+  <h2 class="case-title">Бумага, которая<br>работает на бренд</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:24px;">
+    <div>
+      <p class="cb-text"><strong style="color:var(--dark);font-weight:500">Что это.</strong> Полиграфия — точка касания бренда с реальным миром. Визитка в руках, бейдж на лацкане, раздатка на столе переговоров — каждый носитель работает на образ.</p>
+      <p class="cb-text" style="margin-top:16px"><strong style="color:var(--dark);font-weight:500">Подход.</strong> Веду проекты полного цикла: концепция и макет, согласование с заказчиком, подбор материалов и технических требований, взаимодействие с типографией, контроль готового результата.</p>
+    </div>
+    <div>
+      <p class="cb-text"><strong style="color:var(--dark);font-weight:500">Моя роль.</strong> Дизайнер и арт-директор. Разрабатываю визуальную систему носителей в рамках общего фирменного стиля, адаптирую макеты под печать и сопровождаю производство.</p>
+      <div class="tags-r" style="margin-top:20px">
+        <span class="ptag">Брендинг</span><span class="ptag">Print-ready</span><span class="ptag">CMYK</span><span class="ptag">Типография</span><span class="ptag">Полный цикл</span>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- КЕЙС 01 — ВИЗИТКИ -->
+<div class="case-sec">
+  <div class="case-label"><span class="case-label-num">02</span> Кейс — Визитки</div>
+  <h2 class="case-title">Румянцевское<br>охотничье хозяйство</h2>
+  <p class="cb-text">Фирменные визитки для охотничьего хозяйства. Двусторонняя печать, фактурная бумага, тиснение. Макет разработан в рамках фирменного стиля — тёмные тона, геральдические элементы, читаемая типографика.</p>
+</div>
+<div class="photo-sec">
+  <div class="photo-label-sm">Визитки — лицевая & оборотная сторона</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+    <div style="background:#1A0808;border-radius:6px;overflow:hidden;"><img loading="lazy" src="images/img_061.jpg" style="width:100%;display:block;" alt="Визитка лицевая"></div>
+    <div style="background:#F4F1EB;border-radius:6px;overflow:hidden;"><img loading="lazy" src="images/img_062.jpg" style="width:100%;display:block;" alt="Визитка оборотная"></div>
+  </div>
+  <div class="tags-r" style="margin-top:12px;"><span class="ptag">Визитки</span><span class="ptag">CMYK</span><span class="ptag">Print-ready</span><span class="ptag">Фирменный стиль</span></div>
+</div>
+<!-- КЕЙС 02 — РАЗДАТКА -->
+<div class="case-sec">
+  <div class="case-label"><span class="case-label-num">03</span> Кейс — Раздатка</div>
+  <h2 class="case-title">Каталог Край Света</h2>
+  <p class="cb-text">Раздаточный материал для конкурса «Лига предпринимательства». Анализ рынка, конкурентный аудит и позиционирование — упакованы в единый брендированный документ. Вёрстка, типографика и визуальная система полностью в рамках айдентики Край Света.</p>
+</div>
+<div class="photo-sec">
+  <div class="photo-label-sm">Раздатка & Каталог — Край Света</div>
+  <div class="ph-g2">
+    <img fetchpriority="high" src="images/mockup_razdatka.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="Раздатка мокап">
+    <img fetchpriority="high" src="images/mockup_catalog.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="Каталог мокап">
+  </div>
+  <div class="tags-r" style="margin-top:12px;"><span class="ptag">Листовка</span><span class="ptag">Буклет</span><span class="ptag">Раздатка</span><span class="ptag">Край Света</span></div>
+</div>
+<!-- КЕЙС 03 — СТИКЕРЫ -->
+<div class="case-sec">
+  <div class="case-label"><span class="case-label-num">04</span> Кейс — Стикеры</div>
+  <h2 class="case-title">Стикер пак<br>UK Camp</h2>
+  <p class="cb-text">Два листа стикеров для детского лагеря UK Camp в королевском стиле. Корона, флёр-де-лис, компас, фонарь, замок, карта приключений — единый визуальный язык в духе лагерных традиций. Стикеры предназначены для раздачи участникам смены как часть брендированного мерча.</p>
+</div>
+<div class="photo-sec">
+  <div class="photo-label-sm">Стикер пак — Лист 1 & Лист 2</div>
+  <div class="ph-g2">
+    <img loading="lazy" src="images/sticker_01.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="UK Camp стикер пак лист 1">
+    <img loading="lazy" src="images/sticker_02.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="UK Camp стикер пак лист 2">
+  </div>
+  <div class="tags-r" style="margin-top:12px;"><span class="ptag">UK Camp</span><span class="ptag">Стикеры</span><span class="ptag">Иллюстрация</span><span class="ptag">Полиграфия</span></div>
+</div>
+<!-- КЕЙС 04 — QUIZCAP -->
+<div class="case-sec">
+  <div class="case-label"><span class="case-label-num">05</span> Кейс — Полиграфия мероприятия</div>
+  <h2 class="case-title">QuizCap —<br>полный комплект</h2>
+  <p class="cb-text">Интеллектуальная игра капитанов. Разработала полный комплект полиграфии для проведения мероприятия: именные бейджи участников и организаторов, грамоты трёх призовых мест, бланки ответов для каждого раунда. Единый стиль — тёмная мята и оранжевый акцент.</p>
+</div>
+<div class="photo-sec">
+  <div class="photo-label-sm">Бейдж организатора & Грамота</div>
+  <div style="display:flex;gap:16px;align-items:flex-start;">
+    <img loading="lazy" src="images/img_065.jpg" style="width:55%;border-radius:6px;object-fit:contain;background:#f5f4f0;" alt="Бейдж организатора QuizCap">
+    <img loading="lazy" src="images/img_066.jpg" style="width:35%;border-radius:6px;object-fit:contain;background:#f5f4f0;" alt="Грамота 1 место QuizCap">
+  </div>
+</div>
+<div class="photo-sec">
+  <div class="photo-label-sm">Бланк ответов</div>
+  <img loading="lazy" src="images/img_067.jpg" style="width:50%;border-radius:6px;object-fit:contain;background:#f5f4f0;" alt="Бланк ответов QuizCap">
+  <div class="tags-r" style="margin-top:12px;"><span class="ptag">QuizCap</span><span class="ptag">Бейджи</span><span class="ptag">Грамоты</span><span class="ptag">Бланки</span><span class="ptag">Мероприятия</span></div>
+</div>
+<!-- СЛЕДУЮЩИЙ -->
+<div class="next-proj" onclick="openProject('cloth')"><div><div class="next-lbl">Следующий проект</div><div class="next-nm">Мерч & Одежда</div></div><span class="next-arr">→</span></div>
+</div>
+<div class="page" id="page-cloth">
+<!-- HERO -->
+<div class="proj-hero" style="background:#fff;min-height:44vh;display:flex;align-items:stretch;position:relative;overflow:hidden;">
+  <div style="flex:0 0 480px;display:flex;flex-direction:column;justify-content:center;padding:48px 48px;position:relative;z-index:2;">
+    <span class="proj-tag" style="color:#888;">Мерч · Одежда · Принты</span>
+    <h1 class="proj-title" style="color:#1a1a18;">Мерч &<br><em>Одежда</em></h1>
+    <p class="proj-sub" style="color:#555;">Полное сопровождение — от идеи до производства</p>
+  </div>
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:20px;padding:32px 48px 32px 0;">
+    <img src="images/img_069.jpg" style="height:280px;width:auto;object-fit:cover;border-radius:8px;box-shadow:0 8px 36px rgba(0,0,0,0.12);transform:rotate(-2deg) translateY(8px);" alt="Бомбер спереди">
+    <img src="images/img_070.jpg" style="height:240px;width:auto;object-fit:cover;border-radius:8px;box-shadow:0 6px 28px rgba(0,0,0,0.10);transform:rotate(1.5deg) translateY(-6px);" alt="Бомбер сзади">
+  </div>
+</div>
+<!-- О ПРОЕКТЕ -->
+<div class="case-sec">
+  <div class="case-label"><span class="case-label-num">01</span> О проекте</div>
+  <h2 class="case-title">Одежда как<br>медиа бренда</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:24px;">
+    <div>
+      <p class="cb-text"><strong style="color:var(--dark);font-weight:500">Что это.</strong> Мерч — это не просто одежда с логотипом. Это способ сделать бренд частью жизни аудитории. Когда человек надевает вещь с айдентикой, он становится амбассадором бренда.</p>
+      <p class="cb-text" style="margin-top:16px"><strong style="color:var(--dark);font-weight:500">Подход.</strong> Разрабатываю концепцию от идеи и принта до подбора производства, согласования технических требований и контроля качества готового изделия.</p>
+    </div>
+    <div>
+      <p class="cb-text"><strong style="color:var(--dark);font-weight:500">Моя роль.</strong> Дизайнер и арт-директор. Разрабатываю принты с нуля — иллюстрации, графику, типографику — и веду полный производственный цикл от согласования макетов до приёмки.</p>
+      <div class="tags-r" style="margin-top:20px">
+        <span class="ptag">Принт-дизайн</span><span class="ptag">Мерч</span><span class="ptag">Полный цикл</span><span class="ptag">Производство</span>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- КЕЙС 01 — БОМБЕР -->
+<div class="case-sec">
+  <div class="case-label"><span class="case-label-num">02</span> Кейс — Фирменный мерч</div>
+  <h2 class="case-title">Бомбер<br>Край Света</h2>
+  <p class="cb-text">Фирменная куртка-бомбер для команды бренда «Край Света». Авторские принты созданы с нуля: лесной пейзаж, силуэт лося, тропа с кабанами, следы животных, координаты — единая визуальная система под крой бомбера. Полный цикл: от концепции и графики до согласования с производством и контроля печати.</p>
+</div>
+<div class="photo-sec">
+  <div class="photo-label-sm">Бомбер — Край Света</div>
+  <div style="max-width:680px;">
+    <div class="ph-g2" style="margin-bottom:10px;">
+      <img fetchpriority="high" src="images/img_069.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="Бомбер Край Света — спереди">
+      <img fetchpriority="high" src="images/img_070.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="Бомбер Край Света — сзади">
+    </div>
+    <div class="ph-g2">
+      <img loading="lazy" src="images/img_071.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="Бомбер Край Света — сбоку">
+      <img loading="lazy" src="images/img_072.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="Бомбер Край Света — рукав">
+    </div>
+  </div>
+  <div class="tags-r" style="margin-top:12px;"><span class="ptag">Мерч</span><span class="ptag">Бомбер</span><span class="ptag">Принт</span><span class="ptag">Край Света</span></div>
+</div>
+<!-- КЕЙС 02 — UK CAMP -->
+<div class="case-sec">
+  <div class="case-label"><span class="case-label-num">03</span> Кейс — Мерч лагеря</div>
+  <h2 class="case-title">UK Camp —<br>три варианта принта</h2>
+  <p class="cb-text">Мерч для детского лагеря UK Camp (с 1999 года). Разработала три варианта принта на футболку: тёмно-зелёная с геральдическим щитом в золоте, белая с круговым принтом «Объединённое Королевство» и минималистичная белая с лаконичным «UK CAMP EST. 1999». Полный цикл — от идеи до согласования с производством.</p>
+</div>
+<div class="photo-sec">
+  <div class="photo-label-sm">Футболки UK Camp — варианты принтов</div>
+  <div style="max-width:680px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <img loading="lazy" src="images/img_078.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="UK Camp — зелёная спереди">
+      <img loading="lazy" src="images/img_079.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="UK Camp — зелёная сзади">
+      <img loading="lazy" src="images/img_080.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="UK Camp — белая спереди">
+      <img loading="lazy" src="images/img_081.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="UK Camp — белая сзади круг">
+      <img loading="lazy" src="images/img_082.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="UK Camp — белая спереди щит">
+      <img loading="lazy" src="images/img_083.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="UK Camp — белая сзади EST.1999">
+    </div>
+    <div style="margin-top:10px;">
+      <img loading="lazy" src="images/img_084.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="UK Camp — худи">
+    </div>
+  </div>
+  <div class="tags-r" style="margin-top:12px;"><span class="ptag">UK Camp</span><span class="ptag">Мерч</span><span class="ptag">Футболка</span><span class="ptag">3 варианта</span><span class="ptag">Полный цикл</span></div>
+</div>
+<!-- КЕЙС 03 — ТИШЕ -->
+<div class="case-sec">
+  <div class="case-label"><span class="case-label-num">04</span> Кейс — Бренд одежды</div>
+  <h2 class="case-title">«Тише» —<br>одежда как позиция</h2>
+  <p class="cb-text">Бренд одежды для тех, кто устал от шума внешних ожиданий. «Тише» — про внутреннюю тишину, принятие себя и право быть собой каждый день. Дизайн разработан с помощью нейросетей, каждая капсула выходит ограниченным тиражом. Продажи через WB и Lamoda. Участвовала в разработке концепции и визуальной части — от идеи капсул до образа вещей.</p>
+</div>
+<div class="photo-sec">
+  <div class="photo-label-sm">Капсула «Stooopp» — Oversize свитшот</div>
+  <div style="max-width:680px;">
+    <div class="ph-g2">
+      <img loading="lazy" src="images/img_085.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="Тише — свитшот спереди">
+      <img loading="lazy" src="images/img_086.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="Тише — свитшот сзади">
+    </div>
+  </div>
+  <div style="background:#f5f4f0;border-radius:8px;padding:20px 24px;margin-top:12px;">
+    <p style="font-size:13px;color:#6b6b5a;line-height:1.7;margin:0;"><strong style="color:#1a1a18;display:block;margin-bottom:6px;">Философия</strong> Одежда не должна прятать или изменять тебя — она должна помогать быть собой. Ты — не тренд, ты — процесс. Каждый день — твой путь. Одежда просто сопровождает.</p>
+  </div>
+  <div class="tags-r" style="margin-top:12px;"><span class="ptag">Тише</span><span class="ptag">Капсула</span><span class="ptag">Oversize</span><span class="ptag">WB</span><span class="ptag">Lamoda</span></div>
+</div>
+<!-- СЛЕДУЮЩИЙ -->
+<div class="next-proj" onclick="openProject('pres')"><div><div class="next-lbl">Следующий проект</div><div class="next-nm">Презентации</div></div><span class="next-arr">→</span></div>
+</div>
+<div class="page" id="page-pres">
+<!-- HERO -->
+<div class="proj-hero" style="background:#fff;min-height:44vh;display:flex;align-items:stretch;position:relative;overflow:hidden;">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:48px 48px;position:relative;z-index:2;max-width:480px;">
+    <span class="proj-tag" style="color:#888;">Презентации · Питч-деки · Visual Design</span>
+    <h1 class="proj-title" style="color:#1a1a18;">Презен<em>тации</em></h1>
+    <p class="proj-sub" style="color:#555;">Визуальная подача идей — от студенческих стартапов до корпоративных питчей</p>
+  </div>
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:16px;padding:32px 48px 32px 0;">
+    <img src="images/img_088.jpg" style="height:200px;width:auto;object-fit:cover;border-radius:8px;box-shadow:0 8px 32px rgba(0,0,0,0.13);transform:rotate(-2deg);" alt="FoodMap слайд">
+    <img src="images/img_089.jpg" style="height:170px;width:auto;object-fit:cover;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,0.10);transform:rotate(1.5deg) translateY(-8px);" alt="STAG слайд">
+    <img src="images/img_096.jpg" style="height:185px;width:auto;object-fit:cover;border-radius:8px;box-shadow:0 7px 28px rgba(0,0,0,0.11);transform:rotate(-1deg) translateY(6px);" alt="QuizCap слайд">
+  </div>
+</div>
+<!-- О ПРОЕКТЕ -->
+<div class="case-sec">
+  <div class="case-label"><span class="case-label-num">01</span> О проекте</div>
+  <h2 class="case-title">Слайды, которые<br>убеждают</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:24px;">
+    <div>
+      <p class="cb-text"><strong style="color:var(--dark);font-weight:500">Что это.</strong> Презентация — это не просто слайды. Это способ донести идею так, чтобы её запомнили. Структура, типографика, цвет и ритм работают вместе на одну задачу.</p>
+      <p class="cb-text" style="margin-top:16px"><strong style="color:var(--dark);font-weight:500">Подход.</strong> Разрабатываю дизайн-систему под конкретный проект: палитру, типографику, иллюстрации и логику подачи — от первого слайда до финального.</p>
+    </div>
+    <div>
+      <p class="cb-text"><strong style="color:var(--dark);font-weight:500">Моя роль.</strong> Дизайнер и арт-директор. Работаю с контентом заказчика: структурирую информацию, выстраиваю визуальную иерархию и делаю подачу убедительной.</p>
+      <div class="tags-r" style="margin-top:20px">
+        <span class="ptag">Питч-дек</span><span class="ptag">Визуальная система</span><span class="ptag">Типографика</span><span class="ptag">Инфографика</span>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- КЕЙС 01 — FOODMAP -->
+<div class="case-sec">
+  <div class="case-label"><span class="case-label-num">02</span> Кейс — Студенческий стартап</div>
+  <h2 class="case-title">FoodMap</h2>
+  <p class="cb-text">Платформа для студентов РЭУ им. Плеханова с информацией обо всех точках питания в кампусе. Руководила проектом и разработала визуальный стиль: иллюстрации еды, фирменный оранжевый, игровая типографика. Результат — 449 просмотров и 151 уникальный посетитель за первую неделю, 7 из 15 опрошенных сократили время на выбор места.</p>
+</div>
+<div class="results-g" style="margin:0 48px 8px;">
+  <div class="res-c"><span class="res-n">449</span><span class="res-l">Просмотров за неделю</span></div>
+  <div class="res-c"><span class="res-n">151</span><span class="res-l">Уникальных посетителей</span></div>
+  <div class="res-c"><span class="res-n">7/15</span><span class="res-l">Сократили время выбора</span></div>
+</div>
+<div class="photo-sec">
+  <div class="photo-label-sm">FoodMap — слайды презентации</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+    <img fetchpriority="high" src="images/img_088.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="FoodMap — обложка">
+    <img fetchpriority="high" src="images/img_089.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="FoodMap — проблема">
+    <img loading="lazy" src="images/img_090.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="FoodMap — результаты">
+    <img loading="lazy" src="images/img_091.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="FoodMap — итоги">
+  </div>
+  <a href="https://drive.google.com/file/d/1f_-thbAoMxCmV9GE5fcR_g1C0hn8Rnjp/view?usp=drivesdk" target="_blank" style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--dark);text-decoration:none;border:1px solid var(--border);border-radius:2px;padding:10px 20px;"> ↓ Скачать презентацию (PDF) </a>
+  <div class="tags-r" style="margin-top:12px;"><span class="ptag">FoodMap</span><span class="ptag">Стартап</span><span class="ptag">РЭУ</span><span class="ptag">Питч-дек</span></div>
+</div>
+<!-- КЕЙС 02 — STAG -->
+<div class="case-sec">
+  <div class="case-label"><span class="case-label-num">03</span> Кейс — Корпоративная презентация</div>
+  <h2 class="case-title">STAG</h2>
+  <p class="cb-text">Разработала дизайн-систему презентации для проекта STAG — единый визуальный стиль, типографика, иконографика и вёрстка слайдов под задачи проекта. Чистая подача, строгая сетка, управляемая иерархия информации.</p>
+</div>
+<div class="photo-sec">
+  <div class="photo-label-sm">STAG — слайды презентации</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+    <img loading="lazy" src="images/img_092.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="STAG — слайд 1">
+    <img loading="lazy" src="images/img_093.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="STAG — слайд 3">
+    <img loading="lazy" src="images/img_094.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="STAG — слайд 7">
+    <img loading="lazy" src="images/img_095.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="STAG — слайд 12">
+  </div>
+  <a href="https://drive.google.com/file/d/15kP--EpUjCK2cV8KcPUkn0rsTxr2n8At/view?usp=drivesdk" target="_blank" style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--dark);text-decoration:none;border:1px solid var(--border);border-radius:2px;padding:10px 20px;"> ↓ Скачать презентацию (PDF) </a>
+  <div class="tags-r" style="margin-top:12px;"><span class="ptag">STAG</span><span class="ptag">Презентация</span><span class="ptag">Дизайн-система</span></div>
+</div>
+<!-- КЕЙС 03 — QUIZCAP -->
+<div class="case-sec">
+  <div class="case-label"><span class="case-label-num">04</span> Кейс — Мероприятие</div>
+  <h2 class="case-title">QuizCap —<br>115 слайдов</h2>
+  <p class="cb-text">Большая презентация для проведения интеллектуальной игры QuizCap. 115 слайдов с вопросами, визуальными раундами и финальными результатами — единый стиль от первого слайда до последнего. Мята, оранжевый акцент, чёткая типографика для читаемости в зале.</p>
+</div>
+<div class="photo-sec">
+  <div class="photo-label-sm">QuizCap — слайды презентации</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+    <img fetchpriority="high" src="images/img_096.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="QuizCap — обложка">
+    <img loading="lazy" src="images/img_097.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="QuizCap — слайд 10">
+    <img loading="lazy" src="images/img_098.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="QuizCap — слайд 30">
+    <img loading="lazy" src="images/img_099.jpg" style="width:100%;border-radius:6px;object-fit:cover;" alt="QuizCap — слайд 60">
+  </div>
+  <a href="https://drive.google.com/file/d/1qNViF_z7oppH1vbOMe8JgFsPvU_k8ETf/view?usp=drivesdk" target="_blank" style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--dark);text-decoration:none;border:1px solid var(--border);border-radius:2px;padding:10px 20px;"> ↓ Скачать презентацию (PDF) </a>
+  <div class="tags-r" style="margin-top:12px;"><span class="ptag">QuizCap</span><span class="ptag">115 слайдов</span><span class="ptag">Мероприятие</span><span class="ptag">Презентация</span></div>
+</div>
+<!-- СЛЕДУЮЩИЙ -->
+<div class="next-proj" onclick="openProject('krai')"><div><div class="next-lbl">Вернуться к началу</div><div class="next-nm">Край Света</div></div><span class="next-arr">→</span></div>
+</div>
+</div> <script>
+// ── Page navigation ──
+function showPage(id) {
+  const wrapper = document.getElementById('all-project-pages');
+  const home = document.getElementById('page-home');
+
+  if (id === 'home') {
+    if (wrapper) wrapper.style.display = 'none';
+    document.querySelectorAll('#all-project-pages .page').forEach(p => p.classList.remove('active'));
+    home.classList.add('active');
+    window.scrollTo(0, 0);
+    return;
+  }
+
+  // Hide home, show wrapper
+  home.classList.remove('active');
+  if (wrapper) wrapper.style.display = 'block';
+
+  // Deactivate all pages, activate target
+  document.querySelectorAll('#all-project-pages .page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + id);
+  if (target) target.classList.add('active');
+
+  window.scrollTo(0, 0);
+}
+
+function goHome() { showPage('home'); }
+function openProject(id) { showPage(id); }
+function scrollSec(id) {
+  showPage('home');
+  setTimeout(() => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 400);
+}
+
+// ── Sliders ──
+const sliderState = {};
+
+function initSliders() {
+  document.querySelectorAll('[data-slider]').forEach(wrap => {
+    const id = wrap.dataset.slider;
+    const track = wrap.querySelector('.slider-track');
+    const slides = track.querySelectorAll('.slide');
+    const dotsEl = wrap.querySelector('.slider-dots') || document.getElementById('dots-' + id);
+    if (!slides.length) return;
+
+    sliderState[id] = { current: 0, total: slides.length };
+
+    // Build dots
+    if (dotsEl) {
+      dotsEl.innerHTML = '';
+      const isDark = slides[0].querySelector('.slide-bg')?.style.background?.includes('E8E8E4') ||
+                     slides[0].querySelector('.slide-label.dk');
+      slides.forEach((_, i) => {
+        const d = document.createElement('button');
+        d.className = 'dot-btn' + (i === 0 ? ' active' : '');
+        d.onclick = (e) => { e.stopPropagation(); goSlide(id, i); };
+        dotsEl.appendChild(d);
+      });
+    }
+
+    // Auto-advance on hover
+    wrap.addEventListener('mouseenter', () => {
+      sliderState[id].interval = setInterval(() => {
+        const s = sliderState[id];
+        goSlide(id, (s.current + 1) % s.total);
+      }, 1800);
+    });
+    wrap.addEventListener('mouseleave', () => {
+      clearInterval(sliderState[id].interval);
+    });
+  });
+}
+
+function goSlide(id, idx) {
+  const wrap = document.querySelector(`[data-slider="${id}"]`);
+  if (!wrap) return;
+  const track = wrap.querySelector('.slider-track');
+  const dotsEl = wrap.querySelector('.slider-dots') || document.getElementById('dots-' + id);
+  sliderState[id].current = idx;
+  track.style.transform = `translateX(-${idx * 100}%)`;
+  if (dotsEl) {
+    dotsEl.querySelectorAll('.dot-btn').forEach((d, i) => {
+      d.classList.toggle('active', i === idx);
+    });
+  }
+}
+
+// ── Scroll reveal ──
+function initReveal() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('v'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal, .reveal-l').forEach(el => {
+    if (!el.classList.contains('v')) obs.observe(el);
+  });
+}
+
+// ── Init ──
+document.addEventListener('DOMContentLoaded', () => {
+  // Ensure home page is active on load
+  const home = document.getElementById('page-home');
+  if (home) home.classList.add('active');
+  initSliders();
+  initReveal();
+});
+
+// ══════════════════════════════════════
+//  SUPER ANIMATIONS JS
+// ══════════════════════════════════════
+
+
+
+// ── Page transition overlay ──
+const overlay = document.createElement('div');
+overlay.id = 'page-transition';
+document.body.appendChild(overlay);
+
+// ── Hero text split into chars ──
+function splitHeroText() {
+  const heroName = document.querySelector('.hero-name');
+  if (!heroName) return;
+  
+  heroName.childNodes.forEach(node => {
+    if (node.nodeType === 3) { // text node
+      const text = node.textContent;
+      const frag = document.createDocumentFragment();
+      text.split('').forEach((char, i) => {
+        const span = document.createElement('span');
+        span.className = 'char';
+        span.style.animationDelay = (0.4 + i * 0.04) + 's';
+        span.textContent = char === ' ' ? '\u00A0' : char;
+        frag.appendChild(span);
+      });
+      node.parentNode.replaceChild(frag, node);
+    } else if (node.nodeName === 'EM') {
+      const text = node.textContent;
+      node.innerHTML = '';
+      text.split('').forEach((char, i) => {
+        const span = document.createElement('span');
+        span.className = 'char';
+        span.style.animationDelay = (0.6 + i * 0.04) + 's';
+        span.textContent = char === ' ' ? '\u00A0' : char;
+        node.appendChild(span);
+      });
+    } else if (node.nodeName === 'BR') {
+      // keep as is
+    }
+  });
+}
+splitHeroText();
+
+// ── 3D Card tilt ──
+document.querySelectorAll('.gal-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const cx = rect.width / 2;
+    const cy = rect.height / 2;
+    const rotX = ((y - cy) / cy) * -8;
+    const rotY = ((x - cx) / cx) * 8;
+    card.style.transform = `perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.02)`;
+    // Glow position
+    const mx = (x / rect.width) * 100;
+    const my = (y / rect.height) * 100;
+    card.style.setProperty('--mx', mx + '%');
+    card.style.setProperty('--my', my + '%');
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+
+// ── Parallax on proj-hero ──
+window.addEventListener('scroll', () => {
+  const heroBgs = document.querySelectorAll('.proj-hero-bg');
+  heroBgs.forEach(bg => {
+    const rect = bg.closest('.proj-hero').getBoundingClientRect();
+    const progress = -rect.top / window.innerHeight;
+    bg.style.transform = `translateY(${progress * 30}px) scale(1.05)`;
+  });
+}, { passive: true });
+
+// ── Smooth scroll reveal (enhanced) ──
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('v');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+function initRevealAll() {
+  document.querySelectorAll('.reveal, .reveal-l').forEach(el => {
+    if (!el.classList.contains('v')) revealObserver.observe(el);
+  });
+}
+initRevealAll();
+
+// Re-init after project page opens
+const _origShowPage = showPage;
+window.showPage = function(id) {
+  _origShowPage(id);
+  setTimeout(initRevealAll, 100);
+};
+
+
+// ── Project page scroll reveal ──
+function initProjectReveal() {
+  const targets = document.querySelectorAll(
+    '.case-sec, .photo-sec, .results-g, .steps-g, .quote-block, .tags-r'
+  );
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('v');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  targets.forEach(el => {
+    el.classList.remove('v');
+    obs.observe(el);
+  });
+}
+
+// Hook into showPage
+const _origSP = window.showPage || showPage;
+window.showPage = function(id) {
+  _origSP(id);
+  setTimeout(initProjectReveal, 150);
+};
+// Also init on load for any active project page
+initProjectReveal();
+
+</script>
+</body>
+</html>
